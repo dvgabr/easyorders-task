@@ -1,14 +1,23 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { productFixture } from '../../data/product.fixture';
 import { mapProduct } from '../../lib/mapper/productMapper';
+import { CartDrawer } from '../cart/CartDrawer';
 import { useCartStore } from '../../store/cartStore';
 import { useCompareStore } from '../../store/compareStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 import { ProductView } from './ProductView';
 
 const product = mapProduct(productFixture);
+
+const renderPage = () =>
+  render(
+    <>
+      <ProductView product={product} />
+      <CartDrawer />
+    </>
+  );
 
 describe('ProductView', () => {
   beforeEach(() => {
@@ -19,8 +28,8 @@ describe('ProductView', () => {
 
   afterEach(cleanup);
 
-  it('renders the API product and lets a shopper pick a variant', () => {
-    render(<ProductView product={product} />);
+  it('renders the API product and opens the cart when adding a variant', () => {
+    renderPage();
 
     expect(
       screen.getByRole('heading', { name: productFixture.name })
@@ -34,11 +43,15 @@ describe('ProductView', () => {
     expect(size40).toHaveAttribute('aria-pressed', 'true');
 
     fireEvent.click(screen.getByRole('button', { name: 'Add To Cart' }));
-    expect(screen.getByText(/Added to Cart/)).toBeInTheDocument();
+
+    const cart = screen.getByRole('dialog', { name: 'Your cart' });
+    expect(within(cart).getByText(product.name)).toBeInTheDocument();
+    expect(useCartStore.getState().isOpen).toBe(true);
+    expect(useCartStore.getState().items[0].quantity).toBe(1);
   });
 
   it('keeps the related products and reviews sections with display data', () => {
-    render(<ProductView product={product} />);
+    renderPage();
 
     expect(screen.getByRole('heading', { name: 'Related Product' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Popular this week' })).toBeInTheDocument();
@@ -47,7 +60,7 @@ describe('ProductView', () => {
   });
 
   it('moves through gallery images with the arrow keys', () => {
-    render(<ProductView product={product} />);
+    renderPage();
 
     const gallery = screen.getByRole('group', { name: 'Product image gallery' });
     const mainImage = () => gallery.querySelector('img');
@@ -59,7 +72,7 @@ describe('ProductView', () => {
   });
 
   it('filters reviews and toggles product comparison', () => {
-    render(<ProductView product={product} />);
+    renderPage();
 
     fireEvent.click(screen.getByRole('button', { name: 'Filter by 5 star reviews' }));
     expect(

@@ -12,22 +12,21 @@ test('a shopper selects a variant, adds it to the cart and checks the cart', asy
   await expect(size40).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('button', { name: 'Add To Cart' }).click();
-  await expect(page.getByText('✓ Added to Cart')).toBeVisible();
 
-  const cartButton = page.getByRole('button', { name: /Cart, 1 items?/ });
-  await expect(cartButton).toBeVisible();
-  await cartButton.click();
-
-  const drawer = page.getByRole('complementary', { name: 'Your cart' });
+  const drawer = page.getByRole('dialog', { name: 'Your cart' });
   await expect(drawer).toBeVisible();
   await expect(drawer).toContainText('Achilles Pro');
   await expect(drawer).toContainText('Total');
+  await expect(page.getByRole('button', { name: /Cart, 1 items?/ })).toBeVisible();
 
   await drawer.getByRole('button', { name: /Increase quantity/ }).click();
   await expect(page.getByRole('button', { name: /Cart, 2 items?/ })).toBeVisible();
 
   await drawer.getByRole('button', { name: /Remove Achilles Pro/ }).click();
   await expect(drawer.getByText('Your cart is empty.')).toBeVisible();
+
+  await drawer.getByRole('button', { name: 'Close cart' }).click();
+  await expect(drawer).not.toBeVisible();
 });
 
 test('the gallery supports keyboard navigation', async ({ page }) => {

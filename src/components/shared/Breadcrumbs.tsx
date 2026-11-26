@@ -19,7 +19,7 @@ export function Breadcrumbs({ items }: Props) {
                 aria-current={isCurrent ? 'page' : undefined}
                 className={
                   isCurrent
-                    ? 'font-normal text-ink-strong'
+                    ? 'font-medium text-ink-strong'
                     : 'font-medium text-ink-faint hover:text-ink'
                 }
               >

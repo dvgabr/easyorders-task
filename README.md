@@ -11,23 +11,22 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The bundled API response in `src/data/product.fixture.ts` is the default data source, so the page works offline.
+Open `http://localhost:5173`. The page reads the live EasyOrders endpoint; `src/data/product.fixture.ts` is a recorded response used by the tests.
 
-To use the live endpoint:
+To load a different product:
 
 ```bash
-VITE_USE_MOCK=false VITE_PRODUCT_SLUG=Sneakers12 npm run dev
+VITE_PRODUCT_SLUG=Sneakers12 npm run dev
 ```
 
 ### Environment variables
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_USE_MOCK` | `true` | `false` selects the HTTP repository. |
-| `VITE_API_BASE_URL` | `https://api.easy-orders.net/api/v1/products/slug` | Base path for live requests. |
+| `VITE_API_BASE_URL` | `https://api.easy-orders.net/api/v1` | Base path; `lib/api/product.ts` appends `/products/slug/clear-theme/{slug}?join=reviews`. |
 | `VITE_PRODUCT_SLUG` | `Sneakers12` | Store/slug path segment used by the live endpoint. |
-| `VITE_CURRENCY` | `USD` | Currency used when the API omits one. |
-| `VITE_LOCALE` | `en-US` | `Intl.NumberFormat` locale for money and dates. |
+| `VITE_CURRENCY` | `EGP` | Currency used when the API omits one. |
+| `VITE_LOCALE` | `en-EG` | `Intl.NumberFormat` locale for money and dates. |
 
 Copy `.env.example` (if present) to `.env.local` for local overrides. Never put secrets in `VITE_*` variables: they are embedded in the browser bundle.
 
@@ -48,7 +47,7 @@ Copy `.env.example` (if present) to `.env.local` for local overrides. Never put 
 - API-driven product title, description, images, price/sale price, variations, variants, stock flags, categories and CTA text.
 - Related products, popular products and reviews are display-only dummies until the endpoint supplies equivalent data; real API arrays win when present.
 - Image gallery with thumbnails, hover/click zoom and arrow-key navigation.
-- Variation availability rules, quantity constraints, add-to-cart feedback and a persistent cart drawer.
+- Variation availability rules, quantity constraints, and a cart popup that opens on both purchase CTAs with items, totals and quantity controls.
 - Wishlist, product comparison, social sharing, review filtering, analytics events and keyboard-accessible controls.
 - PWA manifest and a small app-shell service worker registered in production.
 - Loading/error states, React Query caching, sanitised HTML and responsive layouts.
@@ -68,7 +67,7 @@ npm run build
 Serve the contents of `dist/` from any static host. Configure an SPA fallback so unknown paths return `index.html`. Set the environment variables listed above at build time; Vite inlines them into the bundle. Examples:
 
 ```bash
-VITE_USE_MOCK=false VITE_PRODUCT_SLUG=Sneakers12 npm run build
+VITE_PRODUCT_SLUG=Sneakers12 npm run build
 ```
 
 For nginx:

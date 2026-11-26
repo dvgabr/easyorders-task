@@ -9,7 +9,7 @@ const item: NewCartItem = {
   imageUrl: '/shoe.png',
   options: { color: 'brown', size: '40' },
   price: 160,
-  currency: 'USD',
+  currency: 'EGP',
   quantity: 1,
 };
 

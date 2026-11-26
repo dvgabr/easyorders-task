@@ -6,22 +6,20 @@
 ApiProductDto (types/api.ts)
   -> productMapper.ts          // anti-corruption layer
   -> domain model              // types/product.ts
-  -> repository port           // lib/api/productRepository.ts
   -> hooks                     // hooks/useProduct.ts, useVariantSelection.ts
   -> pages / components        // presentational UI
 ```
 
-API shapes never leak into UI components. `productMapper.ts` is the only module that imports `ApiProductDto`. The composition root (`app/ProductRepositoryProvider.tsx`) chooses the repository implementation and injects it through React context.
+API shapes never leak into UI components. `productMapper.ts` is the only module that imports `ApiProductDto`.
 
 ## API integration
 
-- Live adapter: `lib/api/httpProductRepository.ts` calls `GET {VITE_API_BASE_URL}/{slug}?join=reviews`.
-- Offline adapter: `lib/api/mockProductRepository.ts` returns the bundled fixture with a small delay.
-- Selection: `lib/api/createProductRepository.ts` reads `VITE_USE_MOCK`.
+- Request: `lib/api/product.ts` calls `GET {VITE_API_BASE_URL}/products/slug/clear-theme/{slug}?join=reviews`.
 - Fetching: `hooks/useProduct.ts` uses React Query for caching, retry, loading and error state. `pages/ProductPage.tsx` renders skeleton/error components.
 - Mapping: wire DTO → domain types, including money, variants, availability, categories, reviews and related products. `buy_now_text` from the API drives the secondary CTA.
+- Tests: `data/product.fixture.ts` holds a recorded response so mapper, selection and component tests run without network access.
 
-The real endpoint can time out in some environments, so the fixture is the default. Dummy recommendations/reviews live in `data/dummyProductExtras.ts` and are replaced automatically when the API returns equivalent arrays.
+Dummy recommendations/reviews live in `data/dummyProductExtras.ts` and are replaced automatically when the API returns equivalent arrays.
 
 ## State management
 
@@ -47,7 +45,7 @@ Components subscribe with selectors so a cart badge update does not re-render th
 - `components/cart/` and `components/product/CompareDrawer.tsx` own persisted drawers.
 - `components/shared/` contains reusable presentational pieces.
 
-`ProductView` is intentionally free of fetching and direct store writes beyond thin callbacks; hooks and stores are injected through props where it improves testability.
+`ProductView` only orchestrates sections and dummy-data fallbacks. `ProductHero` and `ProductRecommendations` own the store wiring; lower-level components stay presentational and receive callbacks as props.
 
 ## Analytics
 

@@ -3,7 +3,10 @@ import { createCartItem } from '../lib/cart/createCartItem';
 import { useCartStore } from '../store/cartStore';
 import type { Product, ProductVariant, Selection } from '../types/product';
 
-/** Bridges the product view to the cart without leaking store internals into UI. */
+/**
+ * Adds the current selection to the cart and reveals the cart drawer.
+ * Keeping the drawer reveal here guarantees every add has visible feedback.
+ */
 export function useAddToCart(
   product: Product,
   variant: ProductVariant | undefined,
@@ -14,9 +17,9 @@ export function useAddToCart(
   const openCart = useCartStore((state) => state.openCart);
 
   return useCallback(
-    (quantity: number, revealCart = false) => {
+    (quantity: number) => {
       addItem(createCartItem({ product, variant, selection, imageUrl, quantity }));
-      if (revealCart) openCart();
+      openCart();
     },
     [addItem, openCart, product, variant, selection, imageUrl]
   );

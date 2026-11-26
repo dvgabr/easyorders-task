@@ -7,31 +7,21 @@ interface UseCountdownResult {
 }
 
 export function useCountdown(targetDate: Date | number): UseCountdownResult {
-  const targetMs =
-    targetDate instanceof Date ? targetDate.getTime() : targetDate;
-
-  const getSecondsLeft = () =>
-    Math.max(0, Math.floor((targetMs -      Date.now()) / 1000));
-
-  const [secondsLeft, setSecondsLeft] = useState(getSecondsLeft);
+  const targetMs = targetDate instanceof Date ? targetDate.getTime() : targetDate;
+  const [now, setNow] = useState(Date.now);
+  const isFinished = now >= targetMs;
 
   useEffect(() => {
-    setSecondsLeft(getSecondsLeft());
-
-    if (getSecondsLeft() <= 0) return;
-
-    const id = setInterval(() => {
-      const remaining = getSecondsLeft();
-      setSecondsLeft(remaining);
-      if (remaining <= 0) clearInterval(id);
-    }, 1000);
-
+    if (isFinished) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [targetMs]);
+  }, [isFinished]);
 
-  const minutes = Math.floor(secondsLeft / 60);
-  const seconds = secondsLeft % 60;
-  const isFinished = secondsLeft <= 0;
+  const secondsLeft = Math.max(0, Math.floor((targetMs - now) / 1000));
 
-  return { minutes, seconds, isFinished };
+  return {
+    minutes: Math.floor(secondsLeft / 60),
+    seconds: secondsLeft % 60,
+    isFinished,
+  };
 }
