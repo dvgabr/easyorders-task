@@ -91,9 +91,3 @@
   }
 }
 
-/* Hide number input arrows while keeping keyboard stepper behaviour. */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}

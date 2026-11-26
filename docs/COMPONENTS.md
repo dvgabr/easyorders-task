@@ -47,7 +47,6 @@ const relatedProducts = product.relatedProducts?.length
 | Component | Props | Usage |
 | --- | --- | --- |
 | `ProductCard` | `product: RelatedProduct`, `isCompared?`, `onToggleCompare?` | Recommendation card with local Figma imagery and optional compare button. |
-| `StarRating` | `rating`, `size?`, `showEmpty?` | Generic star display; reviews use the Figma star asset instead. |
 | `QuantityStepper` | `value`, `onChange`, `max?`, `disabled?` | Accessible minus/plus control with min 1 and max constraint. |
 | `SocialShare` | `title: string` | Copy-link button plus Facebook, X and WhatsApp share links. |
 | `Breadcrumbs` | `items: string[]` | Last item is marked `aria-current="page"`. |

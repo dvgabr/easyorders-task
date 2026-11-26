@@ -20,7 +20,7 @@ const related = (prefix: string): RelatedProduct[] => [
   },
   {
     id: `${prefix}-2`,
-    brand: 'John Lewis ANYDAY',
+    brand: 'Gabr Store ANYDAY',
     name: 'Long Sleeve Utility Shirt, Navy, 6',
     price: price(26),
     imageUrl: '/figma/related-2.png',
@@ -29,7 +29,7 @@ const related = (prefix: string): RelatedProduct[] => [
   },
   {
     id: `${prefix}-3`,
-    brand: 'John Lewis ANYDAY',
+    brand: 'Gabr Store ANYDAY',
     name: 'Stripe Curved Hem Shirt, Blue',
     price: price(32),
     imageUrl: '/figma/related-3.png',
@@ -38,7 +38,7 @@ const related = (prefix: string): RelatedProduct[] => [
   },
   {
     id: `${prefix}-4`,
-    brand: 'John Lewis ANYDAY',
+    brand: 'Gabr Store ANYDAY',
     name: 'Denim Overshirt, Mid Wash',
     price: price(40),
     imageUrl: '/figma/related-4.png',
@@ -47,7 +47,7 @@ const related = (prefix: string): RelatedProduct[] => [
   },
   {
     id: `${prefix}-5`,
-    brand: 'John Lewis',
+    brand: 'Gabr Store',
     name: 'Linen Blazer, Navy',
     price: price(79),
     imageUrl: '/figma/related-5.png',

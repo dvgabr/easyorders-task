@@ -2,7 +2,7 @@ import type { NewCartItem } from '../../types/cart';
 import type { Product, ProductVariant, Selection } from '../../types/product';
 import { getPurchasePrice } from '../selection/variantSelection';
 
-export interface CartItemInput {
+interface CartItemInput {
   product: Product;
   variant?: ProductVariant;
   selection: Selection;

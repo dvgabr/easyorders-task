@@ -13,12 +13,11 @@ interface CompareState {
   clear: () => void;
   open: () => void;
   close: () => void;
-  has: (id: string) => boolean;
 }
 
 export const useCompareStore = create<CompareState>()(
   persist(
-    immer((set, get) => ({
+    immer((set) => ({
       items: [],
       isOpen: false,
 
@@ -54,8 +53,6 @@ export const useCompareStore = create<CompareState>()(
         set((state) => {
           state.isOpen = false;
         }),
-
-      has: (id) => get().items.some((item) => item.id === id),
     })),
     {
       name: 'compare-storage',
@@ -63,5 +60,3 @@ export const useCompareStore = create<CompareState>()(
     }
   )
 );
-
-export const COMPARE_LIMIT = MAX_ITEMS;

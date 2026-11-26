@@ -121,8 +121,3 @@ export interface ApiProductDto {
   reviews?: ApiReview[] | null;
   related_products?: ApiProductDto[] | null;
 }
-
-export interface ApiErrorBody {
-  message?: string;
-  error?: string;
-}
