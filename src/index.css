@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+}
+
+@layer components {
+  .product-description p {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .product-description ul,
+  .product-description ol {
+    margin: 0 0 0.5rem 1.25rem;
+  }
+
+  .product-description ul {
+    list-style: disc;
+  }
+
+  .product-description ol {
+    list-style: decimal;
+  }
+
+  .product-description li {
+    margin-bottom: 0.25rem;
+  }
+
+  .product-description a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .product-description strong {
+    color: var(--color-ink-strong);
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes product-image-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.product-image-enter {
+  animation: product-image-in 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Hide number input arrows while keeping keyboard stepper behaviour. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
