@@ -18,7 +18,7 @@ export function ProductDescription({ html }: Props) {
         Description:
       </h2>
       <div
-        className={`product-description mt-[10px] text-[16px] leading-[1.3] text-ink-muted ${
+        className={`product-description mt-2.5 text-[16px] leading-[1.3] text-ink-muted ${
           expanded ? '' : 'line-clamp-3'
         }`}
         dangerouslySetInnerHTML={{ __html: safeHtml }}
@@ -27,7 +27,7 @@ export function ProductDescription({ html }: Props) {
         type="button"
         onClick={() => setExpanded((value) => !value)}
         aria-expanded={expanded}
-        className="mt-1 text-[16px] font-medium leading-[1.2] text-ink underline underline-offset-2"
+        className="mt-1 text-[16px] inline font-medium leading-[1.2] text-ink underline underline-offset-2"
       >
         {expanded ? 'See Less' : 'See More....'}
       </button>

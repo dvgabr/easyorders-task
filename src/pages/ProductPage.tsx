@@ -2,10 +2,8 @@ import { ProductView } from '../components/product/ProductView';
 import { ProductPageError, ProductPageSkeleton } from '../components/shared/ProductPageStates';
 import { useProduct } from '../hooks/useProduct';
 
-/** Route-level component: only responsible for loading and error states. */
 export function ProductPage() {
-  const { data: product, isPending, isError, error, refetch } = useProduct();
-
+  const { data: product, isPending, isError, error, refetch } = useProduct('Sneakers12');
   if (isPending) return <ProductPageSkeleton />;
 
   if (isError || !product) {

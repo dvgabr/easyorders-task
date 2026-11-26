@@ -70,7 +70,7 @@ export function ProductView({ product }: Props) {
 
       <div
         id="product"
-        className="flex flex-col gap-[64px] lg:flex-row lg:items-start lg:gap-[135px]"
+        className="flex flex-col gap-16 lg:flex-row lg:items-start lg:gap-33.75"
       >
         <ProductGallery
           images={product.images}

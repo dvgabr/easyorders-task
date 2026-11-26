@@ -14,7 +14,7 @@ export function ProductShowcase({ title, products, comparedIds = [], onToggleCom
   if (products.length === 0) return null;
 
   return (
-    <section className="mt-[64px] flex flex-col gap-[24px]" aria-labelledby={`section-${title.replace(/\s+/g, '-')}`}>
+    <section className="mt-16 flex flex-col gap-6" aria-labelledby={`section-${title.replace(/\s+/g, '-')}`}>
       <div className="flex items-end justify-between gap-4">
         <h2
           id={`section-${title.replace(/\s+/g, '-')}`}
@@ -31,7 +31,7 @@ export function ProductShowcase({ title, products, comparedIds = [], onToggleCom
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-[20px] gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-[35px]">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8.75">
         {products.map((product) => (
           <ProductCard
             key={product.id}

@@ -22,14 +22,14 @@ interface Props {
 }
 
 function stockLabel(product: Product, variant?: ProductVariant) {
-  if (!product.flags.trackStock) return { text: 'In stock', tone: 'text-emerald-700' };
+  if (!product.flags.trackStock) return { text: 'In stock', tone: 'text-emerald-700 bg-emerald-200' };
   if (!variant || !isVariantAvailable(variant)) {
-    return { text: 'Out of stock', tone: 'text-red-700' };
+    return { text: 'Out of stock', tone: 'text-red-700 bg-red-200' };
   }
   if (variant.quantity <= 5) {
-    return { text: `Only ${variant.quantity} left`, tone: 'text-amber-700' };
+    return { text: `Only ${variant.quantity} left`, tone: 'bg-amber-700' };
   }
-  return { text: 'In stock', tone: 'text-emerald-700' };
+  return { text: 'In stock', tone: ' text-emerald-700 bg-emerald-200' };
 }
 
 /** Product information column from the Figma frame, with API-driven values. */
@@ -74,11 +74,11 @@ export function ProductInfo({
   };
 
   return (
-    <div className="flex w-full flex-col gap-[38px] lg:w-[520px]">
-      <div className="flex flex-col gap-[56px]">
-        <div className="flex flex-col gap-[28px]">
-          <div className="flex flex-col gap-[20px]">
-            <div className="flex flex-col gap-[12px]">
+    <div className="flex w-full flex-col gap-9.5 lg:w-130">
+      <div className="flex flex-col gap-14">
+        <div className="flex flex-col gap-7">
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-3">
               <p className="text-[14px] font-medium tracking-[0.16px] text-ink-faint sm:text-[16px]">
                 {product.brand ?? 'John Lewis ANYDAY'}
               </p>
@@ -87,10 +87,10 @@ export function ProductInfo({
               </h1>
             </div>
 
-            <ProductPrice price={price} rating={product.rating} soldCount={product.soldCount} />
+            <ProductPrice price={price} rating={product.rating || 4.5} soldCount={product.soldCount || 1234} />
 
             <div className="flex flex-wrap items-center gap-3 text-[13px]">
-              <span className={`font-medium ${stock.tone}`} role="status">
+              <span className={`font-medium rounded-full px-2  ${stock.tone}`} role="status">
                 {stock.text}
               </span>
               {product.flags.freeShipping && (
@@ -109,7 +109,7 @@ export function ProductInfo({
 
           <div className="h-px w-full bg-line" />
 
-          <div className="flex flex-col gap-[40px]">
+          <div className="flex flex-col gap-10">
             <ProductDescription html={product.descriptionHtml} />
             <VariationSelector
               variations={product.variations}
@@ -120,7 +120,7 @@ export function ProductInfo({
           </div>
         </div>
 
-        <div className="flex flex-col gap-[24px]">
+        <div className="flex flex-col gap-6">
           {!product.flags.hideQuantity && (
             <div className="flex items-center justify-between">
               <span className="font-label text-[14px] font-semibold text-ink-muted">Quantity</span>
@@ -133,12 +133,12 @@ export function ProductInfo({
             </div>
           )}
 
-          <div className="flex flex-col gap-[16px] sm:flex-row sm:gap-[24px]">
+          <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
             <button
               type="button"
               onClick={() => handleAdd()}
               disabled={!canPurchase}
-              className="h-[58px] w-full rounded-lg bg-ink px-6 text-[18px] font-semibold text-white transition hover:bg-black disabled:opacity-40 sm:w-[296px]"
+              className="h-14.5 w-full rounded-lg bg-ink px-6 text-[18px] font-semibold text-white transition hover:bg-black disabled:opacity-40 sm:w-74"
             >
               <span aria-live="polite">{added ? '✓ Added to Cart' : 'Add To Cart'}</span>
             </button>
@@ -146,7 +146,7 @@ export function ProductInfo({
               type="button"
               onClick={() => handleAdd(true)}
               disabled={!canPurchase}
-              className="h-[58px] w-full rounded-lg border border-[#b8b8b8] bg-white px-6 text-[18px] font-medium text-[#333333] transition hover:border-ink disabled:opacity-40 sm:w-[200px]"
+              className="h-14.5 w-full rounded-lg border border-[#b8b8b8] bg-white px-6 text-[18px] font-medium text-[#333333] transition hover:border-ink disabled:opacity-40 sm:w-50"
             >
               {product.buyNowText}
             </button>
@@ -154,7 +154,7 @@ export function ProductInfo({
         </div>
       </div>
 
-      <div className="flex flex-col gap-[16px]">
+      <div className="flex flex-col gap-4">
         <a
           href="#delivery-terms"
           className="w-fit text-[14px] font-medium text-ink-subtle underline underline-offset-[3px] sm:text-[16px]"
