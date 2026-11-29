@@ -97,7 +97,7 @@ function mapRelatedProduct(dto: ApiProductDto): RelatedProduct {
   return {
     id: dto.id,
     name: dto.name,
-    imageUrl: dto.thumb,
+    imageUrl: dto.thumb ?? '',
     price: toMoney(dto.price ?? 0, dto.sale_price ?? 0, currency),
   };
 }

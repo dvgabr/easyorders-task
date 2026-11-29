@@ -87,7 +87,7 @@ export function ReviewList({
           />
         ))}
         <div className="flex justify-center items-center">
-        <ReviewsPagination totalPages={10} currentPage={1} onPageChange={(e) => console.log('page clicked', e) } />
+        <ReviewsPagination totalPages={19} currentPage={1} onPageChange={(e) => console.log('page clicked', e) } />
         </div>
       </div>
     </div>

@@ -6,6 +6,7 @@ import {
   findVariant,
   getPurchasePrice,
   getSelectedImageUrl,
+  hasCompleteSelection,
   isOptionAvailable,
   isVariantAvailable,
 } from './variantSelection';
@@ -23,6 +24,25 @@ const stockedProduct = {
 describe('variant selection', () => {
   it('defaults to the first purchasable combination', () => {
     expect(createDefaultSelection(stockedProduct)).toEqual({ color: 'brown', size: '38' });
+  });
+
+  it('skips a zero-stock first option when choosing the default', () => {
+    const firstVariantOutOfStock = mapProduct({
+      ...productFixture,
+      variants: productFixture.variants?.map((variant, index) =>
+        index === 0 ? { ...variant, quantity: 0 } : variant
+      ) ?? null,
+    });
+
+    expect(createDefaultSelection(firstVariantOutOfStock)).toEqual({
+      color: 'brown',
+      size: '40',
+    });
+  });
+
+  it('requires every variation before a selection is complete', () => {
+    expect(hasCompleteSelection(product, { color: 'brown' })).toBe(false);
+    expect(hasCompleteSelection(product, createDefaultSelection(product))).toBe(true);
   });
 
   it('finds the matching variant and its colour image', () => {
@@ -60,6 +80,7 @@ describe('variant selection', () => {
     );
 
     expect(isVariantAvailable(brown42!)).toBe(false);
+    expect(isVariantAvailable({ ...brown42!, available: true, quantity: 0 })).toBe(false);
     expect(isOptionAvailable(product, { color: 'brown' }, 'size', '42')).toBe(false);
     expect(isOptionAvailable(product, { color: 'black' }, 'size', '42')).toBe(true);
     expect(isVariantAvailable(black42!)).toBe(true);

@@ -1,4 +1,4 @@
-export type AnalyticsEventName =
+type AnalyticsEventName =
   | 'add_to_cart'
   | 'checkout_click'
   | 'variant_selected'

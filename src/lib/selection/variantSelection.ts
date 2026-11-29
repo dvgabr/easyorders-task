@@ -1,4 +1,4 @@
-import type { Product, ProductVariant, Selection } from '../../types/product';
+import type { Money, Product, ProductVariant, Selection } from '../../types/product';
 
 function matchesSelection(
   options: Record<string, string>,
@@ -83,7 +83,7 @@ export function getSelectedImageUrl(
  * price (including a product sale) only when its base price matches the
  * product's base price; a distinct variant price is its own price.
  */
-export function getPurchasePrice(product: Product, variant?: ProductVariant) {
+export function getPurchasePrice(product: Product, variant?: ProductVariant): Money {
   if (!variant) return product.price;
   if (variant.price.compareAt !== undefined) return variant.price;
 

@@ -4,7 +4,7 @@
  * the API omits data, so a missing field can never crash the mapper.
  */
 
-export interface ApiVariationProp {
+interface ApiVariationProp {
   id: string;
   name: string;
   variation_id: string;
@@ -20,7 +20,7 @@ export interface ApiVariation {
   props: ApiVariationProp[] | null;
 }
 
-export interface ApiVariantProp {
+interface ApiVariantProp {
   id: string;
   variation: string;
   variation_prop: string;
@@ -30,9 +30,10 @@ export interface ApiVariantProp {
 export interface ApiVariant {
   id: string;
   product_id: string;
-  price: number;
-  sale_price: number;
-  quantity: number;
+  /** Nullable because the mapper defaults missing numbers to zero. */
+  price: number | null;
+  sale_price: number | null;
+  quantity: number | null;
   taager_code?: string;
   variation_props: ApiVariantProp[] | null;
 }
@@ -51,7 +52,7 @@ export interface ApiCategory {
   products?: unknown;
 }
 
-export interface ApiProductThemeSchema {
+interface ApiProductThemeSchema {
   id?: string;
   product_id?: string;
   created_at?: string;
@@ -80,17 +81,17 @@ export interface ApiProductDto {
   store_id?: string;
   name: string;
   slug: string;
-  description: string;
-  price: number;
-  sale_price: number;
-  thumb: string;
+  description: string | null;
+  price: number | null;
+  sale_price: number | null;
+  thumb: string | null;
   images: string[] | null;
   variations: ApiVariation[] | null;
   variants: ApiVariant[] | null;
   categories: ApiCategory[] | null;
-  quantity: number;
-  track_stock: boolean;
-  disable_orders_for_no_stock: boolean;
+  quantity: number | null;
+  track_stock?: boolean | null;
+  disable_orders_for_no_stock?: boolean | null;
   hidden?: boolean;
   position?: number;
   buy_now_text?: string;
@@ -109,8 +110,8 @@ export interface ApiProductDto {
   is_jamaica_submit_active?: boolean;
   is_engzny_submit_active?: boolean;
   is_cloaking_active?: boolean;
-  is_quantity_hidden?: boolean;
-  is_free_shipping?: boolean;
+  is_quantity_hidden?: boolean | null;
+  is_free_shipping?: boolean | null;
   is_digital?: boolean;
   is_header_hidden?: boolean;
   hide_related_products?: boolean;

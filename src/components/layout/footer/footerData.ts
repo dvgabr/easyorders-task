@@ -1,9 +1,9 @@
-export interface FooterLinkColumn {
+interface FooterLinkColumn {
   title: string;
   links: string[];
 }
 
-export interface SocialLink {
+interface SocialLink {
   name: string;
   icon: string;
   href: string;

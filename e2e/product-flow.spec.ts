@@ -47,6 +47,35 @@ test('a shopper selects a variant, adds it to the cart and checks the cart', asy
   await expect(drawer).not.toBeVisible();
 });
 
+test('the selected variant price is shown in the product info and cart', async ({ page }) => {
+  await page.route(/\/products\/slug\/clear-theme\//, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ...stockedFixture,
+        variants: stockedFixture.variants?.map((variant) =>
+          variant.id === '53a8fbf4-f306-4dec-882a-8fc7aa97e5d5'
+            ? { ...variant, price: 250, sale_price: 0 }
+            : variant
+        ) ?? null,
+      }),
+    });
+  });
+
+  await page.goto('/');
+
+  await expect(page.getByText(/160/).first()).toBeVisible();
+
+  await page.getByRole('button', { name: '40', exact: true }).click();
+
+  await expect(page.getByText(/250/).first()).toBeVisible();
+  await expect(page.getByText(/160/)).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Add To Cart' }).click();
+  await expect(page.getByRole('dialog', { name: 'Your cart' })).toContainText('250');
+});
+
 test('zero-quantity variants are disabled even when orders are not blocked', async ({ page }) => {
   await page.route(/\/products\/slug\/clear-theme\//, async (route) => {
     await route.fulfill({
@@ -75,7 +104,14 @@ test('the gallery supports keyboard navigation', async ({ page }) => {
 
   const gallery = page.getByRole('group', { name: 'Product image gallery' });
   const mainImage = gallery.locator('img').first();
+  const thumbnails = page.getByRole('button', { name: /^View image/ });
   const before = await mainImage.getAttribute('src');
+
+  await expect(mainImage).toHaveAttribute('loading', 'eager');
+  await expect(thumbnails).toHaveCount(5);
+  await expect(thumbnails.nth(0).locator('img')).toHaveAttribute('loading', 'eager');
+  await expect(thumbnails.nth(1).locator('img')).toHaveAttribute('loading', 'eager');
+  await expect(thumbnails.nth(2).locator('img')).toHaveAttribute('loading', 'lazy');
 
   await gallery.focus();
   await gallery.press('ArrowRight');

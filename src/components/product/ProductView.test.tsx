@@ -75,6 +75,38 @@ describe('ProductView', () => {
     expect(screen.queryByText(/160/)).not.toBeInTheDocument();
   });
 
+  it('shows a variant sale price instead of the product sale price', () => {
+    renderProduct({
+      ...stockedFixture,
+      variants:
+        stockedFixture.variants?.map((variant) =>
+          variant.id === '53a8fbf4-f306-4dec-882a-8fc7aa97e5d5'
+            ? { ...variant, price: 200, sale_price: 180 }
+            : variant
+        ) ?? null,
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: '40' }));
+
+    expect(screen.getByText(/180/)).toBeInTheDocument();
+    expect(screen.getByText(/200/)).toBeInTheDocument();
+    expect(screen.queryByText(/160/)).not.toBeInTheDocument();
+  });
+
+  it('blocks purchase when the selected combination has no stock', () => {
+    const soldOutFixture: ApiProductDto = {
+      ...productFixture,
+      variants: productFixture.variants?.map((variant) => ({ ...variant, quantity: 0 })) ?? null,
+    };
+    renderProduct(soldOutFixture);
+
+    const addButton = screen.getByRole('button', { name: 'Add To Cart' });
+    expect(addButton).toBeDisabled();
+
+    fireEvent.click(addButton);
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+
   it('disables an option when every matching variant has zero quantity', () => {
     renderProduct(productFixture);
 

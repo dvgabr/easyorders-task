@@ -8,7 +8,7 @@ export interface ProductImage {
   alt: string;
 }
 
-export interface VariationOption {
+interface VariationOption {
   id: string;
   name: string;
   /** URL of the swatch photo, for image variations. */
@@ -44,7 +44,7 @@ export interface ProductCategory {
   imageUrl?: string;
 }
 
-export interface ProductFlags {
+interface ProductFlags {
   trackStock: boolean;
   blockOutOfStock: boolean;
   hideQuantity: boolean;
