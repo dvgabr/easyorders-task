@@ -36,8 +36,8 @@ export function ReviewList({
         <h3 className="mb-4 text-lg font-semibold tracking-tight text-ink-strong sm:text-xl">
           Review Lists
         </h3>
-        <div className="flex items-center gap-3">
-          <div className="flex flex-1 items-center gap-3 overflow-x-auto pb-1">
+        <div className="flex  gap-3">
+          <div className="flex flex-1 flex-wrap items-center gap-3 overflow-x-auto pb-1">
             {tabs.map(({ value, label }) => (
               <button
                 key={value}

@@ -18,6 +18,9 @@ interface Zoom {
 
 const initialZoom: Zoom = { active: false, x: 50, y: 50 };
 
+/** The first two thumbnails are above the fold; the rest can wait. */
+const isPriorityImage = (index: number) => index < 2;
+
 export function ProductGallery(props: Props) {
   const galleryKey = `${props.activeImageUrl ?? ''}|${props.images.length}`;
   return <GalleryContent key={galleryKey} {...props} />;
@@ -119,7 +122,7 @@ function GalleryContent({
               key={current.url}
               src={current.url}
               alt={current.alt}
-              loading={activeIndex === 0 ? 'eager' : 'lazy'}
+              loading="eager"
               className="product-image-enter h-full w-full object-contain transition-transform duration-300"
               style={
                 isZoomed
@@ -205,7 +208,7 @@ function GalleryContent({
               <img
                 src={image.url}
                 alt={image.alt}
-                loading="lazy"
+                loading={isPriorityImage(index) ? 'eager' : 'lazy'}
                 className="h-full w-full object-contain"
               />
             </button>

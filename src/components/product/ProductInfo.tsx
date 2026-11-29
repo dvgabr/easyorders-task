@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ProductFooterLinks } from './ProductFooterLinks';
 import { ProductHeading } from './ProductHeading';
 import { ProductOptions } from './ProductOptions';

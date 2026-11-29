@@ -14,6 +14,7 @@ export function ProductFooterLinks({ title }: Props) {
       >
         Delivery T&amp;C
       </a>
+      <h3 className='font-semibold'>Share</h3>
       <SocialShare title={title} />
     </div>
   );

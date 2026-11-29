@@ -1,16 +1,15 @@
-import { ProductGallery } from './ProductGallery';
 import { ProductInfo } from './ProductInfo';
 import { useAddToCart } from '../../hooks/useAddToCart';
 import { useVariantSelection } from '../../hooks/useVariantSelection';
 import { trackEvent } from '../../lib/analytics/trackEvent';
 import { useWishlistStore } from '../../store/wishlistStore';
 import type { Product } from '../../types/product';
+import { ProductGallery } from './ProductGallery';
 
 interface Props {
   product: Product;
 }
 
-/** Wires selection, wishlist and cart state into the gallery/info columns. */
 export function ProductHero({ product }: Props) {
   const { selection, selectOption, canSelect, selectedVariant, selectedImageUrl } =
     useVariantSelection(product);
@@ -31,12 +30,12 @@ export function ProductHero({ product }: Props) {
       id="product"
       className="flex flex-col gap-16 lg:flex-row lg:items-start lg:gap-33.75"
     >
-      <ProductGallery
-        images={product.images}
-        activeImageUrl={selectedImageUrl}
-        isWishlisted={isWishlisted}
-        onToggleWishlist={handleWishlist}
-      />
+        <ProductGallery
+          images={product.images}
+          activeImageUrl={selectedImageUrl}
+          isWishlisted={isWishlisted}
+          onToggleWishlist={handleWishlist}
+        />
       <ProductInfo
         product={product}
         selection={selection}

@@ -1,7 +1,5 @@
-import { Breadcrumbs } from '../shared/Breadcrumbs';
+import { lazy, Suspense } from 'react';
 import { ProductHero } from './ProductHero';
-import { ProductRecommendations } from './ProductRecommendations';
-import { ReviewsSection } from './ReviewsSection';
 import {
   dummyPopularProducts,
   dummyRelatedProducts,
@@ -13,6 +11,18 @@ import type { Product } from '../../types/product';
 interface Props {
   product: Product;
 }
+
+const Breadcrumbs = lazy(() =>
+  import('../shared/Breadcrumbs').then((module) => ({ default: module.Breadcrumbs }))
+);
+const ProductRecommendations = lazy(() =>
+  import('./ProductRecommendations').then((module) => ({
+    default: module.ProductRecommendations,
+  }))
+);
+const ReviewsSection = lazy(() =>
+  import('./ReviewsSection').then((module) => ({ default: module.ReviewsSection }))
+);
 
 /** Presentational orchestration: no fetching, no direct API access. */
 export function ProductView({ product }: Props) {
@@ -35,24 +45,27 @@ export function ProductView({ product }: Props) {
 
   return (
     <div className="mx-auto w-full px-4 sm:px-6 lg:px-8 xl:max-w-content xl:px-0">
-      <Breadcrumbs items={breadcrumbs} />
+      <Suspense fallback={<div className="h-10" aria-hidden />}>
+        <Breadcrumbs items={breadcrumbs} />
+      </Suspense>
 
       <ProductHero product={product} />
 
-      <ProductRecommendations
-        products={relatedProducts}
-        title='Related Product'
-      />
+      <Suspense fallback={<div className="h-80" aria-hidden />}>
+        <ProductRecommendations products={relatedProducts} title="Related Product" />
+      </Suspense>
 
-      <ReviewsSection
-        reviews={reviews}
-        rating={usingDummyReviews ? dummyReviewSummary.rating : product.rating}
-        breakdown={usingDummyReviews ? dummyReviewSummary.breakdown : undefined}
-      />
-       <ProductRecommendations
-        products={popularProducts}
-        title='Popular this week'
-      />
+      <Suspense fallback={<div className="h-96" aria-hidden />}>
+        <ReviewsSection
+          reviews={reviews}
+          rating={usingDummyReviews ? dummyReviewSummary.rating : product.rating}
+          breakdown={usingDummyReviews ? dummyReviewSummary.breakdown : undefined}
+        />
+      </Suspense>
+
+      <Suspense fallback={<div className="h-80" aria-hidden />}>
+        <ProductRecommendations products={popularProducts} title="Popular this week" />
+      </Suspense>
     </div>
   );
 }

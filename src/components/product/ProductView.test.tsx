@@ -93,19 +93,25 @@ describe('ProductView', () => {
     expect(screen.getByRole('button', { name: 'Add To Cart' })).not.toBeDisabled();
   });
 
-  it('keeps the related products and reviews sections with display data', () => {
+  it('keeps the related products and reviews sections with display data', async () => {
     renderProduct();
 
-    expect(screen.getByRole('heading', { name: 'Related Product' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Popular this week' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Product Reviews' })).toBeInTheDocument();
-    expect(screen.getByText('Darrell Steward')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Related Product' })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Popular this week' })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Product Reviews' })
+    ).toBeInTheDocument();
+    expect(await screen.findByText('Darrell Steward')).toBeInTheDocument();
   });
 
-  it('moves through gallery images with the arrow keys', () => {
+  it('moves through gallery images with the arrow keys', async () => {
     renderProduct();
 
-    const gallery = screen.getByRole('group', { name: 'Product image gallery' });
+    const gallery = await screen.findByRole('group', { name: 'Product image gallery' });
     const mainImage = () => gallery.querySelector('img');
     const before = mainImage()?.getAttribute('src');
 
@@ -114,20 +120,41 @@ describe('ProductView', () => {
     expect(mainImage()?.getAttribute('src')).not.toBe(before);
   });
 
-  it('filters reviews and toggles product comparison', () => {
+  it('eager-loads the first two gallery images and lazy-loads the rest', async () => {
     renderProduct();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Filter by 5 star reviews' }));
+    const gallery = await screen.findByRole('group', { name: 'Product image gallery' });
+    const mainImage = () => gallery.querySelector('img');
+    const thumbnails = screen.getAllByRole('button', { name: /^View image/ });
+
+    expect(thumbnails).toHaveLength(5);
+    expect(mainImage()).toHaveAttribute('loading', 'eager');
+    expect(thumbnails[0].querySelector('img')).toHaveAttribute('loading', 'eager');
+    expect(thumbnails[1].querySelector('img')).toHaveAttribute('loading', 'eager');
+    thumbnails.slice(2).forEach((thumbnail) => {
+      expect(thumbnail.querySelector('img')).toHaveAttribute('loading', 'lazy');
+    });
+
+    fireEvent.click(thumbnails[2]);
+    expect(mainImage()).toHaveAttribute('loading', 'eager');
+  });
+
+  it('filters reviews and toggles product comparison', async () => {
+    renderProduct();
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Filter by 5 star reviews' })
+    );
     expect(
       screen.queryByText('Great quality and a comfortable fit.')
     ).not.toBeInTheDocument();
 
-    const [compareButton] = screen.getAllByRole('button', {
+    const [compareButton] = await screen.findAllByRole('button', {
       name: /Add Wide Leg Cropped Jeans, Denim to comparison/,
     });
     fireEvent.click(compareButton);
     expect(
-      screen.getAllByRole('button', {
+      await screen.findAllByRole('button', {
         name: /Remove Wide Leg Cropped Jeans, Denim from comparison/,
       })
     ).toHaveLength(1);

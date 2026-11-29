@@ -30,7 +30,7 @@ export function VariationSelector({ variations, selection, onSelect, canSelect }
   };
 
   return (
-    <div className="flex flex-col gap-[40px]">
+    <div className="flex flex-col gap-10">
       {variations.map((variation) => {
         const selectedName = selection[variation.name];
         const isImage = variation.type === 'image';
@@ -38,7 +38,7 @@ export function VariationSelector({ variations, selection, onSelect, canSelect }
 
         return (
           <fieldset key={variation.id} className="w-full">
-            <legend className="mb-[18px] flex w-full items-center justify-between gap-4 font-label text-[18px] font-semibold leading-[1.2] sm:text-[20px]">
+            <legend className="mb-4.5 flex w-full items-center justify-between gap-4 font-label text-[18px] font-semibold leading-[1.2] sm:text-[20px]">
               <span>
                 <span className="text-ink-faint">{label}: </span>
                 <span className="font-semibold text-ink-strong">{selectedName ?? 'Select'}</span>
@@ -47,14 +47,14 @@ export function VariationSelector({ variations, selection, onSelect, canSelect }
                 <button
                   type="button"
                   onClick={() => trackEvent('variant_selected', { variation: 'size_chart' })}
-                  className="font-display text-[14px] font-medium text-ink-muted underline underline-offset-[3px] sm:text-[16px]"
+                  className="font-display max-sm:hidden text-[14px] font-medium text-ink-muted underline underline-offset-[3px] sm:text-[16px]"
                 >
                   View Size Chart
                 </button>
               )}
             </legend>
 
-            <div className="flex flex-wrap gap-[14px]">
+            <div className="flex flex-wrap gap-3.5">
               {variation.options.map((option) => {
                 const isSelected = selectedName === option.name;
                 const isAvailable = canSelect(variation.name, option.name);
@@ -97,7 +97,7 @@ export function VariationSelector({ variations, selection, onSelect, canSelect }
                         loading="lazy"
                         className={
                           isSelected
-                            ? 'h-[28px] w-[63px] rounded-[6px] object-cover'
+                            ? 'h-7 w-15.75 rounded-md object-cover'
                             : 'h-full w-full object-cover'
                         }
                       />
