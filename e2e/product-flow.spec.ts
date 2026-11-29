@@ -1,4 +1,16 @@
 import { expect, test } from '@playwright/test';
+import { productFixture } from '../src/data/product.fixture';
+
+// The recorded response keeps E2E independent of the live EasyOrders API.
+test.beforeEach(async ({ page }) => {
+  await page.route(/\/products\/slug\/clear-theme\//, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(productFixture),
+    });
+  });
+});
 
 test('a shopper selects a variant, adds it to the cart and checks the cart', async ({ page }) => {
   await page.goto('/');

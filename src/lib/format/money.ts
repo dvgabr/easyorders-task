@@ -1,7 +1,7 @@
 import { config } from '../../config';
 import type { Money } from '../../types/product';
 
-export function formatAmount(amount: number, currency = config.currency): string {
+export function formatAmount(amount: number, currency?: string): string {
   return new Intl.NumberFormat(config.locale, {
     style: 'currency',
     currency,

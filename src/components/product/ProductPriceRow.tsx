@@ -7,14 +7,14 @@ interface Props {
   soldCount?: number;
 }
 
-/** Price row: compare-at, sale price, sold count and the single-star rating. */
-export function ProductPrice({ price, rating, soldCount }: Props) {
+/** Price row: sale price, sold count and the single-star rating. */
+export function ProductPriceRow({ price, rating, soldCount }: Props) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <div className="flex items-center gap-[16px]">
+      <div className="flex items-center gap-4">
         {price.compareAt !== undefined && (
           <span className="text-[18px] leading-[1.2] text-ink-muted line-through">
-            {formatMoney({ ...price, amount: price.compareAt })}
+            {formatMoney({ ...price, amount: price.compareAt})}
           </span>
         )}
         <span className="text-[28px] font-semibold leading-[1.2] text-ink">
@@ -23,7 +23,7 @@ export function ProductPrice({ price, rating, soldCount }: Props) {
       </div>
 
       {(soldCount !== undefined || rating !== undefined) && (
-        <div className="flex items-center gap-[8px]">
+        <div className="flex items-center gap-2">
           {soldCount !== undefined && (
             <span className="whitespace-nowrap text-[16px] font-normal leading-none text-ink-muted sm:text-[20px]">
               {soldCount.toLocaleString()} Sold
@@ -33,7 +33,7 @@ export function ProductPrice({ price, rating, soldCount }: Props) {
             <img src="/figma/dot.svg" width={6} height={6} alt="" aria-hidden />
           )}
           {rating !== undefined && (
-            <div className="flex items-center gap-[4px]">
+            <div className="flex items-center gap-1">
               <img src="/figma/product-star.svg" width={24} height={24} alt="" aria-hidden />
               <span className="text-[20px] font-semibold leading-none text-ink sm:text-[24px]">
                 {rating.toFixed(1)}

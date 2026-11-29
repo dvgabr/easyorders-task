@@ -58,5 +58,5 @@ Components subscribe with selectors so a cart badge update does not re-render th
 ## Testing strategy
 
 - `src/**/*.test.ts(x)` with Vitest: mapper, variant rules, stores, analytics and component interactions.
-- `e2e/product-flow.spec.ts` with Playwright: variant selection → cart → quantity/removal, gallery keyboard navigation and product comparison.
+- `e2e/product-flow.spec.ts` with Playwright: variant selection → cart → quantity/removal, gallery keyboard navigation and product comparison. The product endpoint is stubbed with the recorded fixture so E2E runs without the live API.
 - Run `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` before release.

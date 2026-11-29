@@ -1,4 +1,4 @@
-import { FooterBrand } from './FooterBrand';
+import { Logo } from '../Logo';
 import { FooterCopyright } from './FooterCopyright';
 import { FooterLinks } from './FooterLinks';
 import { SocialContact } from './SocialContact';
@@ -10,8 +10,8 @@ export function Footer() {
     <footer className="mt-16 bg-canvas pb-8 pt-18">
       <div className="mx-auto w-full px-6 sm:px-8 lg:px-12 xl:max-w-7xl xl:px-0">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-30">
-          <div className="w-full max-w-[310px]">
-            <FooterBrand />
+          <div className="w-full max-w-77.5">
+            <Logo />
             <Subscribe />
             <SocialContact />
           </div>

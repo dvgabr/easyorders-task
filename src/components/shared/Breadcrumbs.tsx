@@ -1,18 +1,18 @@
+import { ChevronRight } from "lucide-react";
 interface Props {
   items: string[];
 }
 
-/** Breadcrumb strip from the Figma frame; the last crumb is the current page. */
 export function Breadcrumbs({ items }: Props) {
   return (
-    <nav aria-label="Breadcrumb" className="pb-[24px] pt-[30px]">
-      <ol className="flex flex-wrap items-center gap-[8px] text-[14px] leading-[1.6] sm:text-[16px]">
+    <nav aria-label="Breadcrumb" className="pb-6 pt-7.5">
+      <ol className="flex flex-wrap items-center gap-2 text-[14px] leading-[1.6] sm:text-[16px]">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
           return (
-            <li key={`${item}-${index}`} className="flex items-center gap-[8px]">
+            <li key={`${item}-${index}`} className="flex items-center gap-2">
               {index > 0 && (
-                <img src="/figma/chevron-right.svg" width={12} height={12} alt="" aria-hidden />
+                <ChevronRight size={12} />
               )}
               <a
                 href={isCurrent ? undefined : '#product'}

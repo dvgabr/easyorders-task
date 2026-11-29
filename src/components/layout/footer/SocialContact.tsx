@@ -1,9 +1,8 @@
 import { socialLinks } from './footerData';
 
-/** Social and email contact icons. */
 export function SocialContact() {
   return (
-    <div className="mt-6 flex flex-wrap gap-4">
+    <div className="mt-5 flex flex-wrap gap-4">
       {socialLinks.map((social) => {
         const external = social.href.startsWith('http');
         return (

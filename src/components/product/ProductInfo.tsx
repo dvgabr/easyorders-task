@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { ProductBadges } from './ProductBadges';
 import { ProductFooterLinks } from './ProductFooterLinks';
 import { ProductHeading } from './ProductHeading';
 import { ProductOptions } from './ProductOptions';
-import { ProductPrice } from './ProductPrice';
 import { ProductPurchase } from './ProductPurchase';
 import { trackEvent } from '../../lib/analytics/trackEvent';
 import {
@@ -12,6 +10,7 @@ import {
   isVariantAvailable,
 } from '../../lib/selection/variantSelection';
 import type { Product, ProductVariant, Selection } from '../../types/product';
+import { ProductPriceRow } from './ProductPriceRow';
 
 interface Props {
   product: Product;
@@ -62,16 +61,17 @@ export function ProductInfo({
         <div className="flex flex-col gap-7">
           <div className="flex flex-col gap-5">
             <ProductHeading brand={product.brand} name={product.name} />
-            <ProductPrice
+            <ProductPriceRow
               price={price}
               rating={product.rating || 4.5}
               soldCount={product.soldCount || 1234}
             />
-            <ProductBadges product={product} variant={selectedVariant} />
           </div>
+    <>
+    {console.log('pproduct ===>', product)}
+    </>
 
-          <div className="h-px w-full bg-line" />
-
+          <div className="h-px w-full border-b-2 border-dashed border-b-[#A3A3A3]/30" />
           <ProductOptions
             descriptionHtml={product.descriptionHtml}
             variations={product.variations}

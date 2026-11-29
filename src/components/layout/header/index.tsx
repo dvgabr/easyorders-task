@@ -4,8 +4,8 @@ import { useCartStore } from "../../../store/cartStore";
 import { useWishlistStore } from "../../../store/wishlistStore";
 import { trackEvent } from "../../../lib/analytics/trackEvent";
 import Announcments from "./Announcments";
-import Logo from "./logo";
 import Categories from "./Categories";
+import { Logo } from "../Logo";
 const navItems = ["New in", "Women", "Men", "Home & Garden", "Brands"];
 
 /** Header composition from the Figma frame: offer bar, logo row and utility icons. */
@@ -18,8 +18,8 @@ export function Header() {
   return (
     <>
       <Announcments />
-      <header className="border-b border-line bg-white">
-        <div className="mx-auto flex h-22 w-full items-center justify-between px-4 sm:px-6 lg:px-8 xl:max-w-content xl:px-0">
+      <header className=" bg-white">
+        <div className="mx-auto flex h-22 border-b-2 border-dashed border-b-[#A3A3A3]/40 w-full items-center justify-between px-4 sm:px-6 lg:px-8 xl:max-w-content xl:px-0">
           <div className="flex items-center gap-3">
             <button
               type="button"
