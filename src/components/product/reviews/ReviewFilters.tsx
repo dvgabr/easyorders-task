@@ -20,7 +20,7 @@ export function ReviewFilters({
     <aside
       className={`${
         expanded ? 'block' : 'hidden'
-      } w-full shrink-0 rounded-lg border border-dashed border-[#bbbbbb] p-6 lg:block lg:w-72`}
+      } w-full shrink-0 rounded-lg border-2 border-dashed border-[#A3A3A3]/35 p-6 lg:block lg:w-72`}
     >
       <h3 className="text-lg font-semibold leading-snug tracking-tight text-ink-strong sm:text-xl">
         Reviews Filter

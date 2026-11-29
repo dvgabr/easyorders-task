@@ -11,9 +11,9 @@ function matchesSelection(
   );
 }
 
-/** A variant is purchasable when stock rules don't block it. */
+/** Zero-stock variants are never purchasable, regardless of store flags. */
 export function isVariantAvailable(variant: ProductVariant): boolean {
-  return variant.available;
+  return variant.available && variant.quantity > 0;
 }
 
 /** Can this option be picked without invalidating the rest of the selection? */
@@ -27,7 +27,7 @@ export function isOptionAvailable(
 
   return product.variants.some(
     (variant) =>
-      variant.available &&
+      isVariantAvailable(variant) &&
       variant.options[variationName] === optionName &&
       matchesSelection(variant.options, selection, variationName)
   );
@@ -79,11 +79,17 @@ export function getSelectedImageUrl(
 }
 
 /**
- * Variants with sale_price = 0 inherit the product-level price (which may
- * itself be a sale price). A variant sale always wins.
+ * A variant sale always wins. Without a sale, a variant inherits the product
+ * price (including a product sale) only when its base price matches the
+ * product's base price; a distinct variant price is its own price.
  */
 export function getPurchasePrice(product: Product, variant?: ProductVariant) {
   if (!variant) return product.price;
   if (variant.price.compareAt !== undefined) return variant.price;
+
+  const productBasePrice = product.price.compareAt ?? product.price.amount;
+  if (variant.price.amount > 0 && variant.price.amount !== productBasePrice) {
+    return variant.price;
+  }
   return product.price;
 }

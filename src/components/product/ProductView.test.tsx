@@ -3,18 +3,23 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { productFixture } from '../../data/product.fixture';
 import { mapProduct } from '../../lib/mapper/productMapper';
+import type { ApiProductDto } from '../../types/api';
 import { CartDrawer } from '../cart/CartDrawer';
 import { useCartStore } from '../../store/cartStore';
 import { useCompareStore } from '../../store/compareStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 import { ProductView } from './ProductView';
 
-const product = mapProduct(productFixture);
+// The recorded fixture has no stock; purchase flows need a stocked copy.
+const stockedFixture: ApiProductDto = {
+  ...productFixture,
+  variants: productFixture.variants?.map((variant) => ({ ...variant, quantity: 5 })) ?? null,
+};
 
-const renderPage = () =>
+const renderProduct = (dto: ApiProductDto = stockedFixture) =>
   render(
     <>
-      <ProductView product={product} />
+      <ProductView product={mapProduct(dto)} />
       <CartDrawer />
     </>
   );
@@ -29,7 +34,8 @@ describe('ProductView', () => {
   afterEach(cleanup);
 
   it('renders the API product and opens the cart when adding a variant', () => {
-    renderPage();
+    const product = mapProduct(stockedFixture);
+    renderProduct();
 
     expect(
       screen.getByRole('heading', { name: productFixture.name })
@@ -50,8 +56,45 @@ describe('ProductView', () => {
     expect(useCartStore.getState().items[0].quantity).toBe(1);
   });
 
+  it('updates the displayed price when the selected option has its own price', () => {
+    renderProduct({
+      ...stockedFixture,
+      variants:
+        stockedFixture.variants?.map((variant) =>
+          variant.id === '53a8fbf4-f306-4dec-882a-8fc7aa97e5d5'
+            ? { ...variant, price: 250, sale_price: 0 }
+            : variant
+        ) ?? null,
+    });
+
+    expect(screen.getByText(/160/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '40' }));
+
+    expect(screen.getByText(/250/)).toBeInTheDocument();
+    expect(screen.queryByText(/160/)).not.toBeInTheDocument();
+  });
+
+  it('disables an option when every matching variant has zero quantity', () => {
+    renderProduct(productFixture);
+
+    expect(productFixture.track_stock).toBe(true);
+    expect(productFixture.disable_orders_for_no_stock).toBe(false);
+
+    const size42 = screen.getByRole('button', { name: '42' });
+    expect(size42).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'black' }));
+    expect(size42).not.toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'brown' }));
+
+    expect(size42).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Add To Cart' })).not.toBeDisabled();
+  });
+
   it('keeps the related products and reviews sections with display data', () => {
-    renderPage();
+    renderProduct();
 
     expect(screen.getByRole('heading', { name: 'Related Product' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Popular this week' })).toBeInTheDocument();
@@ -60,7 +103,7 @@ describe('ProductView', () => {
   });
 
   it('moves through gallery images with the arrow keys', () => {
-    renderPage();
+    renderProduct();
 
     const gallery = screen.getByRole('group', { name: 'Product image gallery' });
     const mainImage = () => gallery.querySelector('img');
@@ -72,7 +115,7 @@ describe('ProductView', () => {
   });
 
   it('filters reviews and toggles product comparison', () => {
-    renderPage();
+    renderProduct();
 
     fireEvent.click(screen.getByRole('button', { name: 'Filter by 5 star reviews' }));
     expect(

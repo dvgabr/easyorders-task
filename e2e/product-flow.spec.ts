@@ -1,13 +1,19 @@
 import { expect, test } from '@playwright/test';
 import { productFixture } from '../src/data/product.fixture';
 
+// The recorded fixture has no stock; purchase flows need a stocked copy.
+const stockedFixture = {
+  ...productFixture,
+  variants: productFixture.variants?.map((variant) => ({ ...variant, quantity: 5 })) ?? null,
+};
+
 // The recorded response keeps E2E independent of the live EasyOrders API.
 test.beforeEach(async ({ page }) => {
   await page.route(/\/products\/slug\/clear-theme\//, async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify(productFixture),
+      body: JSON.stringify(stockedFixture),
     });
   });
 });
@@ -39,6 +45,29 @@ test('a shopper selects a variant, adds it to the cart and checks the cart', asy
 
   await drawer.getByRole('button', { name: 'Close cart' }).click();
   await expect(drawer).not.toBeVisible();
+});
+
+test('zero-quantity variants are disabled even when orders are not blocked', async ({ page }) => {
+  await page.route(/\/products\/slug\/clear-theme\//, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(productFixture),
+    });
+  });
+
+  await page.goto('/');
+
+  const size42 = page.getByRole('button', { name: '42', exact: true });
+  await expect(size42).toBeDisabled();
+
+  await page.getByRole('button', { name: 'black', exact: true }).click();
+  await expect(size42).toBeEnabled();
+
+  await page.getByRole('button', { name: 'brown', exact: true }).click();
+
+  await expect(size42).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Add To Cart' })).toBeEnabled();
 });
 
 test('the gallery supports keyboard navigation', async ({ page }) => {

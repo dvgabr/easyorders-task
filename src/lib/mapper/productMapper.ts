@@ -52,7 +52,6 @@ function mapVariation(variation: ApiVariation): ProductVariation {
 }
 
 function mapVariant(
-  dto: ApiProductDto,
   variant: ApiVariant,
   optionNames: Map<string, string>,
   currency: string
@@ -62,14 +61,12 @@ function mapVariant(
     options[prop.variation] = optionNames.get(prop.variation_prop) ?? prop.variation_prop;
   }
 
-  const stockIsTracked = dto.track_stock && dto.disable_orders_for_no_stock;
-
   return {
     id: variant.id,
     options,
     price: toMoney(variant.price ?? 0, variant.sale_price ?? 0, currency),
     quantity: variant.quantity ?? 0,
-    available: !stockIsTracked || variant.quantity > 0,
+    available: Number(variant.quantity ?? 0) > 0,
   };
 }
 
@@ -143,7 +140,7 @@ export function mapProduct(dto: ApiProductDto): Product {
     images,
     variations,
     variants: (dto.variants ?? []).map((variant) =>
-      mapVariant(dto, variant, optionNames, currency)
+      mapVariant(variant, optionNames, currency)
     ),
     categories,
     flags: {

@@ -4,7 +4,7 @@ import type { Money } from '../../types/product';
 export function formatAmount(amount: number, currency?: string): string {
   return new Intl.NumberFormat(config.locale, {
     style: 'currency',
-    currency,
+    currency: currency ?? config.currency,
     minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(amount);

@@ -2,6 +2,7 @@ import { Funnel } from 'lucide-react';
 import { ReviewItem } from './ReviewItem';
 import type { ReviewTab } from './reviewTopics';
 import type { Review } from '../../../types/product';
+import { ReviewsPagination } from './ReviewsPagination';
 
 interface Props {
   reviews: Review[];
@@ -85,6 +86,9 @@ export function ReviewList({
             onToggleLike={() => onToggleLike(review.id)}
           />
         ))}
+        <div className="flex justify-center items-center">
+        <ReviewsPagination totalPages={10} currentPage={1} onPageChange={(e) => console.log('page clicked', e) } />
+        </div>
       </div>
     </div>
   );

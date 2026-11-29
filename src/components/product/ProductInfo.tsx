@@ -32,13 +32,6 @@ export function ProductInfo({
   canSelectOption,
   onAddToCart,
 }: Props) {
-  const [requestedQuantity, setRequestedQuantity] = useState(1);
-
-  const maxQuantity =
-    selectedVariant && product.flags.trackStock
-      ? Math.max(selectedVariant.quantity, 1)
-      : 99;
-  const quantity = Math.min(requestedQuantity, maxQuantity);
   const canPurchase =
     hasCompleteSelection(product, selection) &&
     (!selectedVariant || isVariantAvailable(selectedVariant));
@@ -46,11 +39,11 @@ export function ProductInfo({
 
   const purchase = (event: PurchaseEvent) => {
     if (!canPurchase) return;
-    onAddToCart(quantity);
+    onAddToCart(1);
     trackEvent(event, {
       productId: product.id,
       variantId: selectedVariant?.id,
-      quantity,
+      quantity: 1,
       price: price.amount,
     });
   };
@@ -67,10 +60,6 @@ export function ProductInfo({
               soldCount={product.soldCount || 1234}
             />
           </div>
-    <>
-    {console.log('pproduct ===>', product)}
-    </>
-
           <div className="h-px w-full border-b-2 border-dashed border-b-[#A3A3A3]/30" />
           <ProductOptions
             descriptionHtml={product.descriptionHtml}
@@ -82,12 +71,8 @@ export function ProductInfo({
         </div>
 
         <ProductPurchase
-          quantity={quantity}
-          maxQuantity={maxQuantity}
-          showQuantity={!product.flags.hideQuantity}
           disabled={!canPurchase}
           buyNowText={product.buyNowText}
-          onQuantityChange={setRequestedQuantity}
           onAddToCart={() => purchase('add_to_cart')}
           onCheckout={() => purchase('checkout_click')}
         />

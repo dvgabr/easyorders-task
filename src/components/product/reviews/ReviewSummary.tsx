@@ -19,7 +19,7 @@ export function ReviewSummary({
   onRating,
 }: Props) {
   return (
-    <div className="flex max-sm:flex-col gap-6 rounded-lg border border-dashed border-[#b8b8b8] p-4 sm:p-6">
+    <div className="flex max-sm:flex-col gap-6 rounded-lg border-2 border-dashed border-[#A3A3A3]/35 p-4 sm:p-6">
       <div className="flex md:flex-col gap-4 sm:flex-row items-center">
         <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-4 border-[#ffb800]/80">
           <span className="text-xl font-semibold leading-normal text-[#0b0f0e]">

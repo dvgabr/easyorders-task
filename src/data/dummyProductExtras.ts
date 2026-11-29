@@ -108,9 +108,9 @@ export const dummyReviewSummary: {
   rating: 4.5,
   breakdown: [
     { stars: 5, count: 2823 },
-    { stars: 4, count: 38 },
-    { stars: 3, count: 4 },
-    { stars: 2, count: 0 },
-    { stars: 1, count: 0 },
+    { stars: 4, count: 1380 },
+    { stars: 3, count: 880 },
+    { stars: 2, count: 550 },
+    { stars: 1, count: 230 },
   ],
 };

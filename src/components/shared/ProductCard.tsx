@@ -41,9 +41,9 @@ export function ProductCard({ product, isCompared = false, onToggleCompare }: Pr
         {/* Brand & Price Row */}
         <div className="flex flex-col items-baseline justify-between gap-2">
           {product.brand && (
-            <p className="text-[16px] font-semibold leading-[1.4] tracking-[-0.2px] text-ink-strong">
+            <a href='#' className="text-[16px] font-semibold leading-[1.4] tracking-[-0.2px] text-ink-strong">
               {product.brand}
-            </p>
+            </a>
           )}
           <p className="text-[18px] font-semibold leading-[1.4] tracking-[-0.2px] text-ink sm:text-[20px]">
             {formatMoney(product.price)}

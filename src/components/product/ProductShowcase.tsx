@@ -25,7 +25,7 @@ export function ProductShowcase({ title, products, comparedIds = [], onToggleCom
         <button
           type="button"
           onClick={() => trackEvent('product_compared', { action: 'view_all', section: title })}
-          className="text-[14px] font-medium leading-[1.2] text-ink-muted underline underline-offset-[3px] sm:text-[16px]"
+          className="text-[14px] hover:opacity-75 cursor-pointer font-medium leading-[1.2] text-ink-muted underline underline-offset-[3px] sm:text-[16px]"
         >
           View All
         </button>

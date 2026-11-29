@@ -4,12 +4,12 @@ import { useCompareStore } from '../../store/compareStore';
 import type { RelatedProduct } from '../../types/product';
 
 interface Props {
-  relatedProducts: RelatedProduct[];
-  popularProducts: RelatedProduct[];
+  products: RelatedProduct[];
+  title: string
 }
 
 /** Both recommendation rows share the same comparison behaviour. */
-export function ProductRecommendations({ relatedProducts, popularProducts }: Props) {
+export function ProductRecommendations({ products, title }: Props) {
   const compareItems = useCompareStore((state) => state.items);
   const toggleCompare = useCompareStore((state) => state.toggle);
 
@@ -27,17 +27,12 @@ export function ProductRecommendations({ relatedProducts, popularProducts }: Pro
   return (
     <>
       <ProductShowcase
-        title="Related Product"
-        products={relatedProducts}
+        title={title}
+        products={products}
         comparedIds={comparedIds}
         onToggleCompare={handleCompare}
       />
-      <ProductShowcase
-        title="Popular this week"
-        products={popularProducts}
-        comparedIds={comparedIds}
-        onToggleCompare={handleCompare}
-      />
+     
     </>
   );
 }

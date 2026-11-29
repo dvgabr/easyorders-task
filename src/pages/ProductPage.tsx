@@ -15,6 +15,5 @@ export function ProductPage() {
       />
     );
   }
-
   return <ProductView product={product} />;
 }

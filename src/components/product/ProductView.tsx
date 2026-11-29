@@ -40,14 +40,18 @@ export function ProductView({ product }: Props) {
       <ProductHero product={product} />
 
       <ProductRecommendations
-        relatedProducts={relatedProducts}
-        popularProducts={popularProducts}
+        products={relatedProducts}
+        title='Related Product'
       />
 
       <ReviewsSection
         reviews={reviews}
         rating={usingDummyReviews ? dummyReviewSummary.rating : product.rating}
         breakdown={usingDummyReviews ? dummyReviewSummary.breakdown : undefined}
+      />
+       <ProductRecommendations
+        products={popularProducts}
+        title='Popular this week'
       />
     </div>
   );

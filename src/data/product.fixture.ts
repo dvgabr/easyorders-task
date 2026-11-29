@@ -19,8 +19,8 @@ export const productFixture: ApiProductDto = {
   images: ['https://easyorders.fra1.digitaloceanspaces.com/1734958738245433660.webp'],
   position: 0,
   hidden: false,
-  quantity: 0,
-  track_stock: false,
+  quantity: 49,
+  track_stock: true,
   disable_orders_for_no_stock: false,
   show_landing_in_same_page: false,
   buy_now_text: 'Go To Checkout',
@@ -100,7 +100,7 @@ export const productFixture: ApiProductDto = {
       product_id: 'd032e864-17cf-4417-9e34-a1a35620d42d',
       price: 190,
       sale_price: 0,
-      quantity: 0,
+      quantity: 5,
       taager_code: '',
       variation_props: [
         {
@@ -122,7 +122,7 @@ export const productFixture: ApiProductDto = {
       product_id: 'd032e864-17cf-4417-9e34-a1a35620d42d',
       price: 190,
       sale_price: 0,
-      quantity: 0,
+      quantity: 10,
       taager_code: '',
       variation_props: [
         {
@@ -166,7 +166,7 @@ export const productFixture: ApiProductDto = {
       product_id: 'd032e864-17cf-4417-9e34-a1a35620d42d',
       price: 190,
       sale_price: 0,
-      quantity: 0,
+      quantity: 7,
       taager_code: '',
       variation_props: [
         {
@@ -188,7 +188,7 @@ export const productFixture: ApiProductDto = {
       product_id: 'd032e864-17cf-4417-9e34-a1a35620d42d',
       price: 190,
       sale_price: 0,
-      quantity: 0,
+      quantity: 12,
       taager_code: '',
       variation_props: [
         {
@@ -210,7 +210,7 @@ export const productFixture: ApiProductDto = {
       product_id: 'd032e864-17cf-4417-9e34-a1a35620d42d',
       price: 190,
       sale_price: 0,
-      quantity: 0,
+      quantity: 3,
       taager_code: '',
       variation_props: [
         {
@@ -232,7 +232,7 @@ export const productFixture: ApiProductDto = {
       product_id: 'd032e864-17cf-4417-9e34-a1a35620d42d',
       price: 190,
       sale_price: 0,
-      quantity: 0,
+      quantity: 8,
       taager_code: '',
       variation_props: [
         {
@@ -254,7 +254,7 @@ export const productFixture: ApiProductDto = {
       product_id: 'd032e864-17cf-4417-9e34-a1a35620d42d',
       price: 190,
       sale_price: 0,
-      quantity: 0,
+      quantity: 4,
       taager_code: '',
       variation_props: [
         {

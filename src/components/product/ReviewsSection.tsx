@@ -68,7 +68,7 @@ export function ReviewsSection({ reviews, rating, breakdown }: Props) {
   };
 
   return (
-    <section id="reviews" className="mt-16 flex flex-col gap-6" aria-labelledby="reviews-title">
+    <section id="reviews" className="mt-16 flex flex-col gap-6 border-y-2 py-12 border-dashed border-[#A3A3A3]/35" aria-labelledby="reviews-title">
       <h2
         id="reviews-title"
         className="text-2xl font-semibold leading-tight text-ink sm:text-3xl"
