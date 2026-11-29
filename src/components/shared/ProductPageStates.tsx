@@ -35,6 +35,7 @@ export function ProductPageError({ message, onRetry }: ErrorStateProps) {
         {message ?? 'Please check your connection and try again.'}
       </p>
       <button
+        type="button"
         onClick={onRetry}
         className="px-5 py-2.5 bg-gray-900 text-white rounded-md text-sm font-medium"
       >
