@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ProductBadges } from './ProductBadges';
 import { ProductFooterLinks } from './ProductFooterLinks';
 import { ProductHeading } from './ProductHeading';
 import { ProductOptions } from './ProductOptions';
@@ -31,6 +33,13 @@ export function ProductInfo({
   canSelectOption,
   onAddToCart,
 }: Props) {
+  const [requestedQuantity, setRequestedQuantity] = useState(1);
+  const minQuantity = 1;
+  const maxQuantity =
+    selectedVariant && product.flags.trackStock
+      ? Math.max(selectedVariant.quantity, minQuantity)
+      : 99;
+  const quantity = Math.min(Math.max(requestedQuantity, minQuantity), maxQuantity);
   const canPurchase =
     hasCompleteSelection(product, selection) &&
     (!selectedVariant || isVariantAvailable(selectedVariant));
@@ -38,11 +47,11 @@ export function ProductInfo({
 
   const purchase = (event: PurchaseEvent) => {
     if (!canPurchase) return;
-    onAddToCart(1);
+    onAddToCart(quantity);
     trackEvent(event, {
       productId: product.id,
       variantId: selectedVariant?.id,
-      quantity: 1,
+      quantity,
       price: price.amount,
     });
   };
@@ -58,6 +67,7 @@ export function ProductInfo({
               rating={product.rating || 4.5}
               soldCount={product.soldCount || 1234}
             />
+            <ProductBadges product={product} variant={selectedVariant} />
           </div>
           <div className="h-px w-full border-b-2 border-dashed border-b-[#A3A3A3]/30" />
           <ProductOptions
@@ -70,8 +80,13 @@ export function ProductInfo({
         </div>
 
         <ProductPurchase
+          quantity={quantity}
+          minQuantity={minQuantity}
+          maxQuantity={maxQuantity}
+          showQuantity={!product.flags.hideQuantity}
           disabled={!canPurchase}
           buyNowText={product.buyNowText}
+          onQuantityChange={setRequestedQuantity}
           onAddToCart={() => purchase('add_to_cart')}
           onCheckout={() => purchase('checkout_click')}
         />

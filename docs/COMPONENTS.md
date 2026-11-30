@@ -14,7 +14,7 @@ Components are presentational unless stated otherwise. Domain types are in `src/
 | `ProductHeading` | `brand?`, `name` | Brand line and product title. |
 | `ProductBadges` | `product`, `variant?` | Stock label, free-shipping note and category chips. |
 | `ProductOptions` | `descriptionHtml`, `variations`, `selection`, `onSelectOption`, `canSelectOption` | Description and variation pickers. |
-| `ProductPurchase` | `quantity`, `maxQuantity`, `showQuantity`, `disabled`, `buyNowText`, `onQuantityChange`, `onAddToCart`, `onCheckout` | Quantity stepper and both purchase CTAs. |
+| `ProductPurchase` | `quantity`, `minQuantity?`, `maxQuantity`, `showQuantity`, `disabled`, `buyNowText`, `onQuantityChange`, `onAddToCart`, `onCheckout` | Quantity stepper and both purchase CTAs. |
 | `ProductFooterLinks` | `title` | Delivery link and share controls. |
 | `ProductPrice` | `price: Money`, `rating?`, `soldCount?` | Compare-at price, sale price and sold/rating summary. |
 | `ProductDescription` | `html: string` | Sanitises API HTML and toggles a three-line clamp with “See More…”. |
@@ -47,7 +47,7 @@ const relatedProducts = product.relatedProducts?.length
 | Component | Props | Usage |
 | --- | --- | --- |
 | `ProductCard` | `product: RelatedProduct`, `isCompared?`, `onToggleCompare?` | Recommendation card with local Figma imagery and optional compare button. |
-| `QuantityStepper` | `value`, `onChange`, `max?`, `disabled?` | Accessible minus/plus control with min 1 and max constraint. |
+| `QuantityStepper` | `value`, `onChange`, `min?`, `max?`, `disabled?` | Accessible minus/plus/spinbutton with explicit min and max bounds. |
 | `SocialShare` | `title: string` | Copy-link button plus Facebook, X and WhatsApp share links. |
 | `Breadcrumbs` | `items: string[]` | Last item is marked `aria-current="page"`. |
 | `ProductPageSkeleton` / `ProductPageError` | `message?`, `onRetry?` | Loading and error states for the route. |

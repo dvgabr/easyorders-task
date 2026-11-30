@@ -47,6 +47,27 @@ test('a shopper selects a variant, adds it to the cart and checks the cart', asy
   await expect(drawer).not.toBeVisible();
 });
 
+test('the quantity stepper respects min/max and carries the count to the cart', async ({ page }) => {
+  await page.goto('/');
+
+  const stepper = page.getByRole('spinbutton');
+  const increase = page.getByRole('button', { name: 'Increase quantity', exact: true });
+
+  await expect(stepper).toHaveAttribute('aria-valuemin', '1');
+  await expect(stepper).toHaveAttribute('aria-valuemax', '5');
+  await expect(page.getByRole('status')).toContainText('Only 5 left');
+
+  for (let click = 0; click < 4; click += 1) {
+    await increase.click();
+  }
+
+  await expect(stepper).toHaveText('5');
+  await expect(increase).toBeDisabled();
+
+  await page.getByRole('button', { name: 'Add To Cart' }).click();
+  await expect(page.getByRole('button', { name: /Cart, 5 items?/ })).toBeVisible();
+});
+
 test('the selected variant price is shown in the product info and cart', async ({ page }) => {
   await page.route(/\/products\/slug\/clear-theme\//, async (route) => {
     await route.fulfill({

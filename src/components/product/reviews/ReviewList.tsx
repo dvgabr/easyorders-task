@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Funnel } from 'lucide-react';
 import { ReviewItem } from './ReviewItem';
 import type { ReviewTab } from './reviewTopics';
@@ -30,6 +31,11 @@ export function ReviewList({
   onToggleFilters,
   onToggleLike,
 }: Props) {
+  const [page, setPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(reviews.length / 5));
+  const currentPage = Math.min(page, totalPages);
+  const visibleReviews = reviews.slice((currentPage - 1) * 5, currentPage * 5);
+
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-6">
       <div>
@@ -78,7 +84,7 @@ export function ReviewList({
           </p>
         )}
 
-        {reviews.map((review) => (
+        {visibleReviews.map((review) => (
           <ReviewItem
             key={review.id}
             review={review}
@@ -86,9 +92,15 @@ export function ReviewList({
             onToggleLike={() => onToggleLike(review.id)}
           />
         ))}
-        <div className="flex justify-center items-center">
-        <ReviewsPagination totalPages={19} currentPage={1} onPageChange={(e) => console.log('page clicked', e) } />
-        </div>
+        {totalPages > 1 && (
+          <div className="flex justify-center items-center">
+            <ReviewsPagination
+              totalPages={totalPages}
+              currentPage={currentPage}
+              onPageChange={setPage}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

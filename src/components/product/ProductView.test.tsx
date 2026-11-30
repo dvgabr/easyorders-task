@@ -56,6 +56,33 @@ describe('ProductView', () => {
     expect(useCartStore.getState().items[0].quantity).toBe(1);
   });
 
+  it('restores the stock indicator and category chips', () => {
+    renderProduct();
+
+    expect(screen.getByRole('status')).toHaveTextContent('Only 5 left');
+    expect(screen.getByText('women heels')).toBeInTheDocument();
+  });
+
+  it('clamps the quantity stepper to the selected variant stock', () => {
+    renderProduct();
+
+    const stepper = screen.getByRole('spinbutton');
+    const increase = screen.getByRole('button', { name: 'Increase quantity' });
+
+    expect(stepper).toHaveAttribute('aria-valuemin', '1');
+    expect(stepper).toHaveAttribute('aria-valuemax', '5');
+
+    for (let click = 0; click < 6; click += 1) {
+      fireEvent.click(increase);
+    }
+
+    expect(stepper).toHaveAttribute('aria-valuenow', '5');
+    expect(increase).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add To Cart' }));
+    expect(useCartStore.getState().items[0].quantity).toBe(5);
+  });
+
   it('updates the displayed price when the selected option has its own price', () => {
     renderProduct({
       ...stockedFixture,
@@ -102,6 +129,8 @@ describe('ProductView', () => {
 
     const addButton = screen.getByRole('button', { name: 'Add To Cart' });
     expect(addButton).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent('Out of stock');
+    expect(screen.getByRole('button', { name: 'Increase quantity' })).toBeDisabled();
 
     fireEvent.click(addButton);
     expect(useCartStore.getState().items).toHaveLength(0);
